@@ -1,0 +1,75 @@
+{
+  "auth": {
+    "providers": {
+      "openai": {
+        "apiKey": "YOUR_MINIMAX_API_KEY",
+        "baseURL": "https://api.minimax.chat/v1"
+      }
+    }
+  },
+  "agents": {
+    "moderator": {
+      "workspaceDir": "~/.openclaw/agents/moderator",
+      "model": "YOUR_MINIMAX_MODEL_ID",
+      "provider": "openai"
+    },
+    "red-agent": {
+      "workspaceDir": "~/.openclaw/agents/red-agent",
+      "model": "YOUR_MINIMAX_MODEL_ID",
+      "provider": "openai"
+    },
+    "blue-agent": {
+      "workspaceDir": "~/.openclaw/agents/blue-agent",
+      "model": "YOUR_MINIMAX_MODEL_ID",
+      "provider": "openai"
+    }
+  },
+  "tools": {
+    "profile": "full",
+    "allow": [
+      "group:web",
+      "group:sessions",
+      "group:messaging",
+      "browser",
+      "sessions_spawn",
+      "sessions_send"
+    ],
+    "agentToAgent": {
+      "enabled": true,
+      "allow": ["moderator", "red-agent", "blue-agent"]
+    }
+  },
+  "channels": {
+    "feishu": {
+      "accounts": {
+        "moderator-bot": {
+          "appId": "YOUR_MODERATOR_APP_ID",
+          "appSecret": "YOUR_MODERATOR_APP_SECRET"
+        },
+        "red-bot": {
+          "appId": "YOUR_RED_APP_ID",
+          "appSecret": "YOUR_RED_APP_SECRET"
+        },
+        "blue-bot": {
+          "appId": "YOUR_BLUE_APP_ID",
+          "appSecret": "YOUR_BLUE_APP_SECRET"
+        }
+      },
+      "streaming": true,
+      "blockStreaming": false
+    }
+  },
+  "bindings": [
+    {
+      "channel": "feishu",
+      "account": "moderator-bot",
+      "agentId": "moderator",
+      "groupPolicy": "open",
+      "requireMention": false
+    }
+  ],
+  "gateway": {
+    "port": 18789,
+    "hotReload": "hybrid"
+  }
+}

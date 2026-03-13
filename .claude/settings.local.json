@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.openclaw.ai)",
+      "Bash(mkdir -p \"/c/Users/GeekVape/Desktop/AI项目/红蓝决策对抗智能体/openclaw/agents/moderator\" && mkdir -p \"/c/Users/GeekVape/Desktop/AI项目/红蓝决策对抗智能体/openclaw/agents/red-agent\" && mkdir -p \"/c/Users/GeekVape/Desktop/AI项目/红蓝决策对抗智能体/openclaw/agents/blue-agent\")"
+    ]
+  }
+}
